@@ -11,13 +11,7 @@ It works with Claude Code, Codex and Cursor. Other agents can install the skill 
 
 ### Claude Code
 
-```bash
-claude plugin install memberstack --marketplace Memberstack/memberstack-skills
-```
-
-Then start Claude Code, run `/mcp`, pick the Memberstack server and sign in with your Memberstack account.
-
-On older versions of Claude Code, run these two instead:
+Add the marketplace, then install the plugin from it:
 
 ```bash
 claude plugin marketplace add Memberstack/memberstack-skills
@@ -26,6 +20,10 @@ claude plugin marketplace add Memberstack/memberstack-skills
 ```bash
 claude plugin install memberstack@memberstack-skills
 ```
+
+Then start Claude Code, run `/mcp`, pick the Memberstack server and sign in with your Memberstack account.
+
+These two commands work on Claude Code 2.1.76 or later, and running them again is harmless. On Claude Code 2.1.292 or later you can also do it in one step: `claude plugin install memberstack --marketplace Memberstack/memberstack-skills`.
 
 ### Codex
 
