@@ -18,6 +18,7 @@ Thanks for helping keep the Memberstack plugin accurate.
 .agents/plugins/       Codex marketplace file
 .mcp.json              The MCP server, for Claude Code
 mcp.json, plugin.json  The same, in the Agent Plugins format
+server.json            The listing for the official MCP Registry
 scripts/sync-tools.mjs Rebuilds and checks the tool list
 evals/                 Build tasks that measure the skills (claude plugin eval)
 skills/

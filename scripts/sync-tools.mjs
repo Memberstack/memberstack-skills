@@ -29,6 +29,7 @@ const GROUPS = [
   ['Custom fields', ['getCustomFields', 'createCustomField', 'updateCustomField', 'deleteCustomField']],
   ['Teams', ['getTeam', 'getTeamMembers', 'removeTeamMember', 'regenerateTeamInviteToken']],
   ['Conversion testing', ['getExperiments']],
+  ['Docs', ['searchMemberstackDocs']],
 ];
 
 // Tool names that were removed from the server. They must never come back into the skill.

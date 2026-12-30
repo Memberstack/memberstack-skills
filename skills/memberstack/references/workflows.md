@@ -168,4 +168,4 @@ Records follow the session's mode, so a record created in SANDBOX does not show 
 
 ### Something is unclear
 
-There is no docs search tool. Read [llms.txt](https://developers.memberstack.com/llms.txt) or the page for the topic, such as [the MCP server page](https://developers.memberstack.com/mcp-server.md).
+Call `searchMemberstackDocs` with a few specific words. If it finds nothing, read [llms.txt](https://developers.memberstack.com/llms.txt) or the page for the topic, such as [the MCP server page](https://developers.memberstack.com/mcp-server.md).
