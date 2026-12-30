@@ -123,9 +123,9 @@ Step-by-step versions are in `references/workflows.md`.
 
 ## Docs
 
-There is no docs search tool on the server. Read the docs directly:
+Before writing code that uses Memberstack, call `searchMemberstackDocs` with a few specific words or an exact method name. It covers the developer docs, not the help center. To read the docs directly:
 
-- [llms.txt](https://developers.memberstack.com/llms.txt): the short reference for agents. Start here.
+- [llms.txt](https://developers.memberstack.com/llms.txt): the short reference for agents.
 - Add `.md` to any docs page for plain text, for example the [MCP server page](https://developers.memberstack.com/mcp-server.md).
 - [Help center](https://docs.memberstack.com/hc/en-us): dashboard settings and integrations.
 

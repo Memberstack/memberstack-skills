@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.memberstack/mcp",
+  "title": "Memberstack",
+  "description": "Official server for paid memberships: manage members, plans, gated content and data tables.",
+  "version": "1.0.0",
+  "websiteUrl": "https://developers.memberstack.com/mcp-server",
+  "icons": [
+    {
+      "src": "https://www.memberstack.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    },
+    {
+      "src": "https://www.memberstack.com/images/logos/memberstack-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.memberstack.com/mcp"
+    }
+  ]
+}
