@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "memberstack",
   "version": "2.0.0",
-  "description": "Add paid memberships, logins and gated content to a site with Memberstack. Bundles the Memberstack MCP server (members, plans, prices, gated content, data tables, teams) and the skill that teaches agents how to use it.",
+  "description": "Add paid memberships, logins and gated content to a site with Memberstack. Bundles the Memberstack MCP server (members, plans, prices, gated content, data tables, teams) and the skills that teach agents how to use it.",
   "author": {
     "name": "Memberstack",
     "email": "support@memberstack.com",

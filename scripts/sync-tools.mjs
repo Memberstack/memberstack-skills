@@ -47,9 +47,9 @@ const allSkillFiles = (dir = SKILLS_DIR) =>
 // look like a tool name must be real tools. The package reference files are left out, because
 // they are full of @memberstack/dom methods that look the same.
 const namesMcpTools = (path) => path.endsWith('SKILL.md') || path === join(SKILL_DIR, 'references', 'workflows.md');
-const TOOL_LIKE = /^(get|list|current|switch|create|update|delete|remove|detach|link|add|import|export|generate|regenerate)[A-Z][A-Za-z]*$/;
-// Words that match the pattern above but are @memberstack/dom methods, not MCP tools.
-const NOT_TOOLS = new Set(['getCurrentMember', 'getMemberCookie', 'getMemberJSON', 'updateMemberJSON']);
+const TOOL_LIKE = /^(get|search|list|current|switch|create|update|delete|remove|detach|link|add|import|export|generate|regenerate)[A-Z][A-Za-z]*$/;
+// Words that match the pattern above but are methods of the npm packages, not MCP tools.
+const NOT_TOOLS = new Set(['getCurrentMember', 'getMemberCookie', 'getMemberJSON', 'updateMemberJSON', 'getSecureContent', 'getMemberstack', 'getMemberSession', 'getReturnTo']);
 
 // The server may answer with plain JSON or with a stream of server-sent events. A stream can
 // carry notifications before the reply, so each event is parsed on its own and the one that
@@ -121,8 +121,18 @@ function confirmationOf(tool) {
 
 function summaryOf(tool) {
   const text = tool.description.replace(/\s+/g, ' ').replace(/^Action:\s*/, '').trim();
-  const end = text.search(/[.:;](\s|$)/);
-  const first = (end === -1 ? text : text.slice(0, end)).trim();
+  // The first sentence. A ":" or ";" inside brackets does not end it.
+  let depth = 0;
+  let end = text.length;
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === '(') depth += 1;
+    else if (text[i] === ')') depth -= 1;
+    else if (depth <= 0 && /[.:;]/.test(text[i]) && /^(\s|$)/.test(text.slice(i + 1))) {
+      end = i;
+      break;
+    }
+  }
+  const first = text.slice(0, end).trim();
   return first.replace(/\|/g, '\\|');
 }
 

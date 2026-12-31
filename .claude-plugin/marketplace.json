@@ -5,14 +5,14 @@
     "email": "support@memberstack.com"
   },
   "metadata": {
-    "description": "Official Memberstack plugin: the Memberstack MCP server plus the Memberstack skill",
+    "description": "Official Memberstack plugin: the Memberstack MCP server plus the Memberstack skills",
     "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "memberstack",
       "source": "./",
-      "description": "Memberstack MCP server and skill for paid memberships, logins, plans, gated content and data tables."
+      "description": "Memberstack MCP server and skills for paid memberships, logins, plans, gated content and data tables."
     }
   ],
   "renames": {

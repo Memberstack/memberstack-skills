@@ -6,4 +6,4 @@ expect:
   input.planIds: array
 ---
 
-{"data":{"createRestrictedUrlGroup":{"id":"grp_new1","name":"{{input.input.name}}","redirect":"{{input.input.redirect}}"}}}
+{"id":"rgp_new1","name":"{{input.input.name}}","redirect":"{{input.input.redirect}}"}

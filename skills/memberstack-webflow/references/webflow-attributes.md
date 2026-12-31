@@ -60,18 +60,22 @@ Add to a `<form>` element to enable Memberstack form handling.
 ```html
 <form data-ms-form="forgot-password">
   <input type="email" data-ms-member="email" />
-  <button type="submit">Send Reset Link</button>
+  <button type="submit">Email me a code</button>
 </form>
 ```
+
+The member gets a 6 digit code by email, not a link. Set the form's redirect to the page with the reset password form.
 
 **Example: Reset Password Form**
 ```html
 <form data-ms-form="reset-password">
-  <input type="hidden" data-ms-member="token" />
+  <input type="text" data-ms-member="token" placeholder="6 digit code" />
   <input type="password" data-ms-member="password" />
   <button type="submit">Reset Password</button>
 </form>
 ```
+
+The `token` field must be visible: the member types the code from the email into it.
 
 ---
 
@@ -85,7 +89,7 @@ Add to input elements within forms to bind to member data.
 |-------|---------|
 | `email` | Member's email address |
 | `password` | Account password |
-| `token` | Reset password token |
+| `token` | The 6 digit reset code from the email |
 | `CUSTOM_FIELD_ID` | Any custom field by its ID |
 
 Custom field IDs are generated when you create fields in the Memberstack dashboard. The ID is immutable even if you rename the field.
@@ -136,7 +140,9 @@ Use with `data-ms-modal="profile"` to open a specific tab.
 
 ### data-ms-content
 
-Control element visibility based on member status.
+Control element visibility based on member status. Put `!` in front of a value for the opposite, for example `!is-trialing`.
+
+Only the values below exist. Anything else is read as the key of a Gated Content group, and a key that matches no group **shows the element to everyone**. There is no value for admins or for a plan ID.
 
 | Value | Shows Element When |
 |-------|-------------------|
@@ -147,9 +153,10 @@ Control element visibility based on member status.
 | `paid-plans` | Has any paid plan |
 | `free-plans` | Has any free plan |
 | `no-plans` | Logged in but has no plans |
-| `is-admin` | Is admin/moderator |
+| `is-trialing` | On a free trial |
 | `has-failed-payment` | Payment failed |
-| `CONTENT_GROUP_ID` | Has access to specific content group |
+| `has-password` | Has a password (not only a social login) |
+| `your-content-id` | Has access to that Gated Content group |
 
 **Examples**
 ```html
@@ -168,8 +175,9 @@ Control element visibility based on member status.
   Premium content here.
 </div>
 
-<!-- Show to specific content group -->
-<div data-ms-content="grp_abc123">
+<!-- Show to members with access to a Gated Content group. The value is the group's key
+     (its Content ID in the dashboard), not an ID that starts with rgp_ or pln_ -->
+<div data-ms-content="premium-lessons">
   Members-only content.
 </div>
 ```
@@ -179,8 +187,8 @@ Control element visibility based on member status.
 Add a CSS class based on content state.
 
 ```html
-<div data-ms-content="is-admin" data-ms-bind:class="admin-panel">
-  Admin controls
+<div data-ms-content="is-trialing" data-ms-bind:class="trial-banner">
+  You are on a free trial.
 </div>
 ```
 
@@ -192,6 +200,27 @@ Apply inline styles based on content state.
 <div data-ms-content="has-failed-payment" data-ms-bind:style="display:block">
   Please update your payment method.
 </div>
+```
+
+### Private content and files
+
+`data-ms-content` only hides an element: its content is still in the page source. These attributes load content that is stored in Memberstack, and Memberstack checks the member's access before it sends anything. The value is the item's content ID, from Gated Content in the dashboard.
+
+| Attribute | Purpose |
+|-----------|---------|
+| `data-ms-secure-html="CONTENT_ID"` | Fills the element with stored HTML |
+| `data-ms-secure-link="CONTENT_ID"` | Sets the link's address |
+| `data-ms-secure-file="CONTENT_ID"` | Gives the member the file when they click |
+| `data-ms-secure-file-download` | Next to `data-ms-secure-file`: save PDFs and images instead of opening them |
+| `data-ms-secure-file-name="CONTENT_ID"` | Shows the file's name |
+| `data-ms-secure-file-size="CONTENT_ID"` | Shows the file's size |
+
+```html
+<div data-ms-secure-html="premium-lesson"></div>
+
+<a data-ms-secure-file="course-guide" data-ms-secure-file-download href="#">
+  Download <span data-ms-secure-file-name="course-guide">the guide</span>
+</a>
 ```
 
 ---
@@ -223,6 +252,7 @@ Apply inline styles based on content state.
 | `data-ms-price:add="PRICE_ID"` | Initiate checkout for price |
 | `data-ms-price:update="PRICE_ID"` | Update subscription to new price |
 | `data-ms-price:remove="all"` | Clear selected prices (pricing tables) |
+| `data-ms-coupon="COUPON_ID"` | Next to `data-ms-price:add` or `:update`: apply a Stripe coupon at checkout |
 
 **Example: Purchase Button**
 ```html
@@ -299,7 +329,7 @@ Trigger Memberstack actions on click.
 | `logout` | Log out current member |
 | `customer-portal` | Open Stripe billing portal |
 | `resend-verification-email` | Resend email verification |
-| `login-redirect` | Redirect to login page |
+| `login-redirect` | Send the member to their login redirect page |
 
 **Example**
 ```html
@@ -316,7 +346,7 @@ Trigger Memberstack actions on click.
 
 **Notes**:
 - `logout` button auto-hides when logged out
-- `customer-portal` only shows for members with paid subscriptions
+- `customer-portal` only shows for members who have a Stripe customer, so for anyone who has been through checkout
 - `resend-verification-email` only shows when email is unverified
 
 ---
@@ -343,7 +373,7 @@ When used on non-input elements, injects member data into the element's text con
 **Behavior**:
 - If the field has a value, replaces the element's text
 - If the field is empty, shows the original placeholder text
-- Data is private to the member and site admin only
+- It shows the logged-in member their own data. That does not make every field private: a custom field set to public in the dashboard can show to other members, for example next to comments
 
 ---
 

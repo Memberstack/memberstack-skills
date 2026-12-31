@@ -6,19 +6,14 @@
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
-        "properties": {
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "context"
-        ]
+        "properties": {},
+        "additionalProperties": false
       },
       "annotations": {
-        "readOnlyHint": true
+        "title": "List apps",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -27,19 +22,14 @@
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
-        "properties": {
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "context"
-        ]
+        "properties": {},
+        "additionalProperties": false
       },
       "annotations": {
-        "readOnlyHint": true
+        "title": "Get environment (LIVE or SANDBOX)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -56,21 +46,18 @@
               "SANDBOX"
             ],
             "description": "Use LIVE for production members and SANDBOX for test data (aka staging)."
-          },
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
           }
         },
         "required": [
-          "environment",
-          "context"
+          "environment"
         ],
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Switch environment (LIVE or SANDBOX)",
         "readOnlyHint": false,
-        "destructiveHint": false
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -79,19 +66,14 @@
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
-        "properties": {
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "context"
-        ]
+        "properties": {},
+        "additionalProperties": false
       },
       "annotations": {
-        "readOnlyHint": true
+        "title": "Current app",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -121,19 +103,15 @@
               }
             },
             "additionalProperties": false
-          },
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
           }
         },
-        "additionalProperties": false,
-        "required": [
-          "context"
-        ]
+        "additionalProperties": false
       },
       "annotations": {
-        "readOnlyHint": true
+        "title": "Get plans",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -145,19 +123,15 @@
         "properties": {
           "id": {
             "type": "string"
-          },
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
           }
         },
-        "additionalProperties": false,
-        "required": [
-          "context"
-        ]
+        "additionalProperties": false
       },
       "annotations": {
-        "readOnlyHint": true
+        "title": "Get member",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -221,19 +195,15 @@
           },
           "search": {
             "type": "string"
-          },
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
           }
         },
-        "additionalProperties": false,
-        "required": [
-          "context"
-        ]
+        "additionalProperties": false
       },
       "annotations": {
-        "readOnlyHint": true
+        "title": "Get members",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -267,26 +237,23 @@
               "description"
             ],
             "additionalProperties": false
-          },
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
           }
         },
         "required": [
-          "input",
-          "context"
+          "input"
         ],
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Create plan",
         "readOnlyHint": false,
-        "destructiveHint": false
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
       "name": "createPrice",
-      "description": "Action: Creates a paid price point for a plan and syncs with Stripe.\nUse When: Launching new billing options (monthly/annual subscriptions, one-time purchases, or team pricing).\nDetails: Defines amount, billing cadence, currency, trial config, and setup fees. Activates paid mode and creates Stripe price record.\nRequires: A connected Stripe account and plan ID.\nWarning: Ignores the session's environment. Even in SANDBOX it creates the price in both the live and the test mode of the connected Stripe account.\nReturns: Created Price object.",
+      "description": "Action: Creates a paid price point for a plan and syncs with Stripe.\nUse When: Launching new billing options (monthly/annual subscriptions, one-time purchases, or team pricing).\nDetails: Defines amount, billing cadence, currency, trial config, and setup fees. Activates paid mode and creates Stripe price record.\nRequires: A connected Stripe account, plan ID and price name.\nWarning: Ignores the session's environment. Even in SANDBOX it creates the price in both the live and the test mode of the connected Stripe account.\nReturns: Created Price object.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -497,25 +464,23 @@
             "required": [
               "planId",
               "amount",
+              "name",
               "type",
               "currency"
             ],
             "additionalProperties": false
-          },
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
           }
         },
         "required": [
-          "input",
-          "context"
+          "input"
         ],
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Create price",
         "readOnlyHint": false,
-        "destructiveHint": false
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -614,21 +579,18 @@
               "customContent"
             ],
             "additionalProperties": false
-          },
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
           }
         },
         "required": [
-          "input",
-          "context"
+          "input"
         ],
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Create restricted URL group",
         "readOnlyHint": false,
-        "destructiveHint": false
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -652,22 +614,19 @@
           },
           "confirmationToken": {
             "type": "string",
-            "description": "Confirmation token returned by a previous call to this tool. Omit it on the first call: the server will describe what would be removed and issue a token. Only supply a token that the server issued, and only after the user has agreed to the described action."
-          },
-          "context": {
-            "type": "string",
-            "description": "Explain why you are calling this tool and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') - maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example (20 words): \"Searching across the organization's repositories to find all open issues related to performance complaints and latency issues for team prioritization.\""
+            "description": "Token from a previous call to this tool. Omit it on the first call. Only send a token the server issued, and only after the user agreed to the described action."
           }
         },
         "required": [
-          "input",
-          "context"
+          "input"
         ],
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Delete member",
         "readOnlyHint": false,
-        "destructiveHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       }
     }
   ]

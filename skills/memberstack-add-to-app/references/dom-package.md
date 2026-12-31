@@ -12,6 +12,10 @@ Frontend JavaScript SDK for Memberstack. Use in browser environments.
 - [Plans](#plans)
 - [Member JSON](#member-json)
 - [Events](#events)
+- [Private content and files](#private-content-and-files)
+- [App Data](#app-data)
+- [Error Handling](#error-handling)
+- [Common Patterns](#common-patterns)
 
 ---
 
@@ -25,18 +29,22 @@ yarn add @memberstack/dom
 
 **Webflow**: Use the global variable `window.$memberstackDom` (automatically available).
 
+**Next.js (App Router)**: use `await getMemberstack()` from `@memberstack/server/next/client` instead of `init()`. Every method below works the same on it. See `SKILL.md`.
+
 ---
 
 ## Initialization
 
 ```js
-// NPM/Yarn
 import memberstackDOM from "@memberstack/dom";
 const memberstack = memberstackDOM.init({
   publicKey: "pk_..."
 });
+```
 
-// Webflow
+On Webflow:
+
+```js
 const memberstack = window.$memberstackDom;
 ```
 
@@ -208,15 +216,15 @@ memberstack.openModal("SIGNUP", {
   signup: { plans: ["pln_free_xxx"] }
 });
 
-// Handle result
-memberstack.openModal("LOGIN").then((result) => {
-  console.log("Logged in:", result);
-  memberstack.hideModal();
-});
+// Handle the result
+const result = await memberstack.openModal("LOGIN");
+if (result.type !== "CLOSED") {
+  memberstack.hideModal(); // logged in: the modal stays open until you close it
+}
 ```
 
 ### hideModal()
-Modals don't auto-close. Call this after handling success.
+A modal stays open after a successful login or signup. Call this to close it. When the visitor closes it themselves (the X, a click outside, or Escape), `openModal()` resolves to `{ type: "CLOSED" }`: do not treat that as a login.
 
 ```js
 memberstack.hideModal();
@@ -248,7 +256,7 @@ const result = await memberstack.purchasePlansWithCheckout({
   priceId: "prc_xxx",
   autoRedirect: false
 });
-console.log(result.checkoutUrl); // Use this URL
+console.log(result.data.url); // Send the member here
 ```
 
 ### launchStripeCustomerPortal()
@@ -289,14 +297,14 @@ await memberstack.removePlan({
 Get all available plans.
 
 ```js
-const plans = memberstack.getPlans();
+const { data: plans } = await memberstack.getPlans();
 ```
 
 ### getPlan()
 Get a specific plan.
 
 ```js
-const plan = memberstack.getPlan({
+const { data: plan } = await memberstack.getPlan({
   planId: "pln_xxx"
 });
 ```
@@ -309,31 +317,22 @@ Store complex nested data (up to 1MB per member).
 
 ### getMemberJSON()
 
-Returns `{ data }`, where `data` is the stored object, or `null` if nothing is stored yet.
+Returns `{ data }`, where `data` is the stored object, or `null` if nothing is stored yet. In TypeScript its type is a plain `object`, so say what you stored: `data as { theme?: string } | null`.
 
 ```js
-const { data: json } = await memberstack.getMemberJSON();
-console.log(json?.preferences);
-console.log(json?.history);
+const { data: json } = await memberstack.getMemberJSON(); // { theme: "dark" } or null
 ```
 
 ### updateMemberJSON()
 Always fetch first to preserve existing data.
 
 ```js
-// Read-modify-write pattern
 const { data } = await memberstack.getMemberJSON();
-const json = data ?? {};
 
-// Add/update properties
-json.avatarURL = "https://example.com/avatar.jpg";
-json.settings = { theme: "dark" };
-
-// Remove properties
-delete json.oldProperty;
-
-// Save
-await memberstack.updateMemberJSON({ json });
+// What you send replaces everything that was stored, so start from what is there.
+await memberstack.updateMemberJSON({
+  json: { ...data, theme: "dark" },
+});
 ```
 
 ---
@@ -358,29 +357,49 @@ unsubscribe();
 
 ---
 
+## Private content and files
+
+### getSecureContent()
+Get content that is stored in Memberstack (Gated Content in the dashboard). Memberstack checks the member's access before it answers, so this is real protection. It rejects when the member is logged out or has no access.
+
+```js
+// HTML
+const { data: lesson } = await memberstack.getSecureContent({ contentId: "premium-lesson" });
+const box = document.getElementById("lesson");
+if (box) box.innerHTML = lesson.content;
+
+// A file: a download link that works for 5 minutes. Ask for it when the member clicks.
+const { data: file } = await memberstack.getSecureContent({ contentId: "course-guide", download: true });
+if (file.type === "FILE") window.location.assign(file.content);
+```
+
+---
+
 ## App Data
 
 ### getApp()
 Get app configuration.
 
 ```js
-const app = memberstack.getApp();
+const { data: app } = await memberstack.getApp();
 ```
 
 ---
 
 ## Error Handling
 
-All async methods return promises. Use try/catch.
+All async methods return promises. A failed call rejects with `{ message, code }`, not an `Error`. `getErrorMessage()` reads the message from either.
 
 ```js
+import { getErrorMessage } from "@memberstack/dom";
+
 try {
   await memberstack.loginMemberEmailPassword({
     email: "user@example.com",
     password: "wrong_password"
   });
 } catch (error) {
-  console.error("Login failed:", error.message);
+  console.error("Login failed:", getErrorMessage(error));
 }
 ```
 
@@ -410,32 +429,13 @@ if (!member) {
 }
 ```
 
-For data that must stay private, check the member on your server before sending it. Send the member's token with the request and verify it with `@memberstack/admin`. Always pass your app ID as `audience`. Without it, a valid token from a different Memberstack app also passes.
-
-```js
-// Browser: send the token
-const token = memberstack.getMemberCookie();
-await fetch("/api/private", { headers: { Authorization: `Bearer ${token}` } });
-```
-
-```js
-// Server (Node.js): verify it
-import memberstackAdmin from "@memberstack/admin";
-const memberstack = memberstackAdmin.init(process.env.MEMBERSTACK_SECRET_KEY);
-
-// Stop at startup if the app ID is missing: an undefined audience skips the check.
-const appId = process.env.MEMBERSTACK_APP_ID;
-if (!appId) throw new Error("MEMBERSTACK_APP_ID is not set");
-
-const token = request.headers.authorization?.replace("Bearer ", "");
-const verified = await memberstack.verifyToken({ token, audience: appId });
-// verified.id is the member ID. verifyToken throws when the token is not valid.
-```
+For data that must stay private, check the member on your server before sending it. In Next.js that is `protect()` or `getMemberSession()` from `@memberstack/server/next`. The `memberstack-verify-on-server` skill covers it, and every other kind of server.
 
 ### Get member's plans
 
 ```js
 const { data: member } = await memberstack.getCurrentMember();
 const plans = member?.planConnections || [];
-const activePlans = plans.filter(p => p.status === "ACTIVE");
+// A trialing member has access too.
+const activePlans = plans.filter((p) => ["ACTIVE", "TRIALING"].includes(p.status));
 ```
