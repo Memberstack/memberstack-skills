@@ -15,7 +15,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SKILLS_DIR = join(ROOT, 'skills');
+const SKILLS_DIR = join(ROOT, 'plugin', 'skills');
 const WORK_DIR = join(ROOT, '.examples');
 const SRC_DIR = join(WORK_DIR, 'src');
 
