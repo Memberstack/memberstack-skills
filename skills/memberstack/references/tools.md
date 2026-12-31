@@ -53,7 +53,7 @@ The Memberstack MCP server (`https://mcp.memberstack.com/mcp`) has 72 tools. Thi
 | `deletePlan` | Changes (can overwrite or remove) | Always | Deletes a subscription plan after safety validation |
 | `updatePlanLogic` | Changes (can overwrite or remove) |  | Configures automation rules for plan additions, removals, and transitions |
 | `createPrice` | Changes |  | Creates a paid price point for a plan and syncs with Stripe |
-| `updatePrice` | Changes (can overwrite or remove) |  | Updates the settings of an existing price |
+| `updatePrice` | Changes (can overwrite or remove) | For risky changes | Updates the settings of an existing price |
 | `importStripeProduct` | Changes |  | Imports an existing Stripe product as a Memberstack plan with automatic sync |
 
 ## Gated content (15)

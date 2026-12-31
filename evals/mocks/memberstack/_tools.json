@@ -23,7 +23,7 @@
     },
     {
       "name": "getMemberstackEnvironment",
-      "description": "Action: Returns the current environment (LIVE or SANDBOX) for member operations.\nUse When: Checking which member dataset will be used before member operations.\nDetails: Environment setting ONLY affects member-related tools (getMember, getMembers, createMemberEmailPassword, updateMember, deleteMember, etc.). All other tools automatically use LIVE mode and ignore this setting. LIVE = production members; SANDBOX = test members.\nReturns: Environment object with current mode.",
+      "description": "Action: Returns the session's current environment (LIVE or SANDBOX).\nUse When: Checking which dataset member, team and data record tools will use, before calling them.\nDetails: The environment applies to member, team and data record tools (getMembers, createMemberEmailPassword, updateMember, getTeam, createDataRecord, etc.). Every other tool (plans, prices, gated content, custom fields, data table structure) is shared by both environments and always changes the live setup. LIVE = real members; SANDBOX = test members.\nReturns: Environment object with current mode.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -44,7 +44,7 @@
     },
     {
       "name": "switchMemberstackEnvironment",
-      "description": "Action: Switches environment for member operations only.\nUse When: Need to work with test members (SANDBOX) instead of production members (LIVE).\nDetails: This setting ONLY affects member-related tools. All other tools (createCustomField, createDataTable, createPlan, etc.) automatically use LIVE mode and ignore this setting. Use SANDBOX when testing with fake member data; use LIVE for real production members.\nRequires: Environment value (LIVE or SANDBOX).\nReturns: Confirmation with new environment mode.",
+      "description": "Action: Switches the session between LIVE and SANDBOX for member, team and data record tools.\nUse When: Need to work with test members (SANDBOX) instead of production members (LIVE).\nDetails: Applies to member, team and data record tools only. All other tools (createCustomField, createDataTable, createPlan, createPrice, gated content, etc.) are shared by both environments: they ignore this setting and always change the live setup, so SANDBOX does not protect them. Use SANDBOX when testing with fake member data; use LIVE for real production members.\nRequires: Environment value (LIVE or SANDBOX).\nReturns: Confirmation with new environment mode.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -75,7 +75,7 @@
     },
     {
       "name": "currentApp",
-      "description": "Retrieves the active app context (members, plans, data tables, gated content). Use to verify which app is selected or check environment mode before operations \u2014 SANDBOX is testing with Stripe test cards, LIVE is production with real payments. Returns null if no app is selected; call switchApp first. The App object includes configuration, environment mode, user role, and a domains array where each domain has its own LIVE/SANDBOX mode (so one app can mix modes across domains).",
+      "description": "Retrieves the active app context (members, plans, data tables, gated content). Use to verify which app is selected or check environment mode before operations — SANDBOX is testing with Stripe test cards, LIVE is production with real payments. Returns null if no app is selected; call switchApp first. The App object includes configuration, environment mode, user role, and a domains array where each domain has its own LIVE/SANDBOX mode (so one app can mix modes across domains).",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -162,7 +162,7 @@
     },
     {
       "name": "getMembers",
-      "description": "Lists members (end-users, distinct from dashboard users), newest first; pass order: \"ASC\" for oldest first. Filter with `filters` (planIds, status, noPlans, hasComments, noComments, segmentId) and `search` (a mem_ ID, or text matched against email and custom field values). Environment-specific (SANDBOX or LIVE); use switchMemberstackEnvironment to target the correct dataset. Each row has id, email, dates, verified, and planConnections with the plan's id and name; use getMember for full details.\nPaging: returns at most 15 members per call, whatever `first` asks for. While pageInfo.hasNextPage is true, call again with the same filters, search and order, and set `after` to pageInfo.endCursor. Never pass a member ID as `after`. pageInfo.totalCountOfFilter is how many members match `filters` or `search`; it is 0 when you pass neither, so use getMembersCount for the app's total.",
+      "description": "Lists members (end-users, distinct from dashboard users), newest first; pass order: \"ASC\" for oldest first. Filter with `filters` (planIds, status, noPlans, hasComments, noComments, segmentId) and `search` (a mem_ ID, or text matched against email and custom field values). Environment-specific (SANDBOX or LIVE); use switchMemberstackEnvironment to target the correct dataset. Each row has id, email, dates, verified, and planConnections with the plan's id and name; use getMember for full details.\nPaging: returns at most 15 members per call, whatever `first` asks for. While pageInfo.hasNextPage is true, call again with the same filters, search and order, and set `after` to pageInfo.endCursor. Never pass a member ID as `after`. pageInfo.totalCountOfFilter is how many members match `filters` or `search` (capped at 10,000 for unfiltered `search` queries, meaning 10,000+ matches); it is 0 when you pass neither, so use getMembersCount for the app's total.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -238,7 +238,7 @@
     },
     {
       "name": "createPlan",
-      "description": "Creates a FREE plan (membership tier): no prices; paid plans and prices are set up in the dashboard. Supports team accounts and redirects. Requires a name and description. Returns the created plan.",
+      "description": "Creates a FREE plan (membership tier) with no prices. To charge for it, add a price afterwards: with the createPrice tool where it is available, otherwise in the dashboard. Supports team accounts and redirects. Requires a name and description. Returns the created plan.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -286,7 +286,7 @@
     },
     {
       "name": "createPrice",
-      "description": "Action: Creates a paid price point for a plan and syncs with Stripe.\nUse When: Launching new billing options (monthly/annual subscriptions, one-time purchases, or team pricing).\nDetails: Defines amount, billing cadence, currency, trial config, and setup fees. Activates paid mode and creates Stripe price record.\nRequires: Paid Memberstack subscription, LIVE environment, connected Stripe account, and plan ID.\nReturns: Created Price object.",
+      "description": "Action: Creates a paid price point for a plan and syncs with Stripe.\nUse When: Launching new billing options (monthly/annual subscriptions, one-time purchases, or team pricing).\nDetails: Defines amount, billing cadence, currency, trial config, and setup fees. Activates paid mode and creates Stripe price record.\nRequires: A connected Stripe account and plan ID.\nWarning: Ignores the session's environment. Even in SANDBOX it creates the price in both the live and the test mode of the connected Stripe account.\nReturns: Created Price object.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",

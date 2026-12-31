@@ -25,7 +25,7 @@ With the Memberstack MCP server connected (see the `memberstack` skill):
 
 - `amount` is in the currency's main unit: `19` is $19.00, not 19 cents.
 - An existing price's amount, currency and interval cannot be changed. Create a new price.
-- `createPrice` needs a paid Memberstack subscription, a connected Stripe account and LIVE mode. Plans and prices are shared by test and live mode, so they are real as soon as they are created. Tell the user before creating them.
+- `createPrice` needs a connected Stripe account. Plans and prices are shared by test and live mode, so they are real as soon as they are created, even from test mode. Tell the user before creating them.
 - Without the MCP server, the user creates plans and prices in the Memberstack dashboard and gives you the IDs.
 
 ## 2. Add checkout

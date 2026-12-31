@@ -57,7 +57,7 @@ Only call `createApp` when the user asks for a new app. Normally they work in on
 
 - **SANDBOX (test mode) applies to members, teams and data table records only.**
 - **Everything else is shared and always changes the live setup:** plans, prices, gated content, custom fields and the structure of data tables. Test mode does not protect these.
-- `importMembers`, `createPrice` and `createStripeCustomer` work in LIVE only.
+- `importMembers` works in LIVE only.
 - Build and test with test members in SANDBOX first. Tell the user before you change anything real members will see.
 
 ## Confirmations
@@ -79,9 +79,9 @@ The token works once, for that exact call, for five minutes. Never invent one, a
 - Never ask the user to type a member's password into the chat. For a test member in SANDBOX, make up a throwaway password yourself. Real people sign up on the site or set their own password with the reset email.
 
 **Plans and prices**
-- `createPlan` makes a free plan. To charge for it, add a price with `createPrice`. That needs a paid Memberstack subscription, a connected Stripe account and LIVE mode.
+- `createPlan` makes a free plan. To charge for it, add a price with `createPrice`. That needs a connected Stripe account. It works in either mode, and always creates the price in both live and test Stripe.
 - A price `amount` is in the currency's main unit: `19` means $19.00, not 19 cents.
-- `updatePrice` changes a price's name, trial, setup fee and limits. It cannot change the amount, currency or interval: create a new price for that.
+- `updatePrice` changes a price's name, trial, setup fee and limits. It cannot change the amount, currency or interval: create a new price for that. In SANDBOX it asks for confirmation first, because it changes the live price.
 
 **Gated content**
 - A gated URL is a page path only, such as `members/secret`. No domain, no scheme, no `*`. A value with any of those never matches and the page stays public.
