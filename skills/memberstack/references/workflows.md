@@ -75,15 +75,15 @@ Changing `verified`, `isModerator`, `trustStatus` or `stripeCustomerId` asks for
 5. `getPlans` to check both plans and their prices.
 
 - `amount` is in the currency's main unit: `19` is $19.00.
-- `createPrice` needs a paid Memberstack subscription, a connected Stripe account and LIVE mode. Plans and prices are shared between LIVE and test mode, so this changes the real setup.
+- `createPrice` needs a connected Stripe account. It works in either mode, but plans and prices are shared between LIVE and test mode, so this changes the real setup even from SANDBOX.
 - For a one-time payment use `type: "ONETIME"`.
 
 ### Bring plans in from Stripe
 
-1. Ask the user for the Stripe product ID (`prod_...`).
+1. Ask the user for the ID of a live-mode Stripe product (`prod_...`). Test-mode products are not found.
 2. `importStripeProduct` with that `productId`. It creates the plan with the product's prices and keeps it in sync.
 
-Like `createPrice`, it needs a paid Memberstack subscription, a connected Stripe account and LIVE mode.
+Like `createPrice`, it needs a connected Stripe account and changes the real setup even from SANDBOX.
 
 ---
 
