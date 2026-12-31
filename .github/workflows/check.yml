@@ -1,7 +1,8 @@
 name: Check skill against server
 
-# Fails when the skill and the live Memberstack MCP server disagree on the tool list.
-# Runs on every pull request, on main, and once a week so server changes are noticed.
+# Fails when the skill and the live Memberstack MCP server disagree on the tool list, or when a
+# code example does not compile against the published npm packages.
+# Runs on every pull request, on main, and once a week so changes on either side are noticed.
 on:
   pull_request:
   push:
@@ -23,6 +24,8 @@ jobs:
           node-version: 22
       - name: Tool list matches the server
         run: node scripts/sync-tools.mjs --check
+      - name: Code examples compile against the published packages
+        run: node scripts/check-examples.mjs
       - name: Manifest files are valid JSON
         run: |
           for file in .claude-plugin/plugin.json .claude-plugin/marketplace.json .mcp.json mcp.json plugin.json server.json .cursor-plugin/plugin.json .codex-plugin/plugin.json .agents/plugins/marketplace.json; do

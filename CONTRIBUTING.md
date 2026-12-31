@@ -20,6 +20,8 @@ Thanks for helping keep the Memberstack plugin accurate.
 mcp.json, plugin.json  The same, in the Agent Plugins format
 server.json            The listing for the official MCP Registry
 scripts/sync-tools.mjs Rebuilds and checks the tool list
+scripts/check-examples.mjs
+                       Compiles the code examples against the published packages
 evals/                 Build tasks that measure the skills (claude plugin eval)
 skills/
 ├── memberstack/                    Manage the app through the MCP server
@@ -32,7 +34,7 @@ skills/
 │   └── references/dom-package.md   The @memberstack/dom methods
 ├── memberstack-paid-memberships/   Plans, prices, checkout
 ├── memberstack-gate-content/       Members-only and plan-only content
-├── memberstack-verify-on-server/   Server-side checks with @memberstack/admin
+├── memberstack-verify-on-server/   Server-side checks with @memberstack/server or REST
 └── memberstack-webflow/            data-ms-* attributes
     ├── SKILL.md
     └── references/webflow-attributes.md
@@ -54,7 +56,15 @@ skills/
    node scripts/sync-tools.mjs --check
    ```
 
-3. Validate the plugin files:
+3. Compile the code examples. This installs the latest published Memberstack packages into `.examples/` (git-ignored). CI runs it too, and it fails when an example uses a method or a field that does not exist:
+
+   ```bash
+   node scripts/check-examples.mjs
+   ```
+
+   A `js` block is a fragment: `memberstack` already exists in it. A `ts` or `tsx` block is a complete file with its own imports.
+
+4. Validate the plugin files:
 
    ```bash
    claude plugin validate .
@@ -62,7 +72,7 @@ skills/
 
    A warning about a missing `version` is expected. Without one, installs follow the latest commit.
 
-4. Try it. Install from your clone and ask the agent to do the thing you changed:
+5. Try it. Install from your clone and ask the agent to do the thing you changed:
 
    ```bash
    claude plugin install memberstack --marketplace .

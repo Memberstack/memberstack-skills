@@ -61,7 +61,7 @@ The Memberstack MCP server (`https://mcp.memberstack.com/mcp`) has 72 tools. Thi
 | Tool | Kind | Asks first | What it does |
 |---|---|---|---|
 | `getContentGroups` | Reads |  | Lists all gated content groups (restricted URL groups) in the current app — for auditing content protection, understanding plan-to-URL access mappings, or troubleshooting member access |
-| `getContentGroup` | Reads |  | Retrieves the full configuration for one gated content group by ID — all restricted URLs in the group, linked plans that grant access, hosted content blocks (HTML, LINK or FILE, each loaded on the site by its key with data-ms-secure-html, data-ms-secure-link or data-ms-secure-file |
+| `getContentGroup` | Reads |  | Retrieves the full configuration for one gated content group by ID — all restricted URLs in the group, linked plans that grant access, hosted content blocks (HTML, LINK or FILE, each loaded on the site by its key with data-ms-secure-html, data-ms-secure-link or data-ms-secure-file; a FILE item's file is uploaded in the dashboard, not through these tools), and redirect settings |
 | `createRestrictedUrlGroup` | Changes |  | Creates a new gated content group with URLs and access rules |
 | `updateRestrictedUrlGroup` | Changes (can overwrite or remove) | For risky changes | Overwrites a gated content group's name, key, redirect and allowAllMembers |
 | `deleteRestrictedUrlGroup` | Changes (can overwrite or remove) | Always | Deletes a gated content group and all its relationships |
@@ -99,8 +99,8 @@ The Memberstack MCP server (`https://mcp.memberstack.com/mcp`) has 72 tools. Thi
 
 | Tool | Kind | Asks first | What it does |
 |---|---|---|---|
-| `getCustomFields` | Reads |  | Lists the custom fields on member profiles in the current app (extra profile data such as company or phone |
-| `createCustomField` | Changes |  | Creates a custom field on member profiles (extra profile data such as company or phone |
+| `getCustomFields` | Reads |  | Lists the custom fields on member profiles in the current app (extra profile data such as company or phone; distinct from data tables) |
+| `createCustomField` | Changes |  | Creates a custom field on member profiles (extra profile data such as company or phone; distinct from data table fields) |
 | `updateCustomField` | Changes (can overwrite or remove) |  | Changes a member custom field's label, visibility (PUBLIC or PRIVATE) or admin-only flag |
 | `deleteCustomField` | Changes (can overwrite or remove) | Always | Permanently deletes a custom field and ALL member data in that field |
 

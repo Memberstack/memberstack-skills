@@ -16,3 +16,6 @@ node_modules/
 
 # Eval run output
 evals/results/
+
+# Work folder of scripts/check-examples.mjs
+.examples/

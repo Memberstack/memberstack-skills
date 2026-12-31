@@ -70,10 +70,11 @@ Changing `verified`, `isModerator`, `trustStatus` or `stripeCustomerId` asks for
 
 1. `createPlan` with a name and description for the free plan. Keep the returned ID.
 2. `createPlan` again for the paid plan. A new plan is always free until it has a price.
-3. `createPrice` on the paid plan, for example `amount: 19`, `currency: "usd"`, `type: "SUBSCRIPTION"`, `intervalType: "MONTHLY"`.
-4. `createPrice` again for a yearly price, for example `amount: 190` with `intervalType: "YEARLY"`.
+3. `createPrice` on the paid plan, for example `name: "Pro Monthly"`, `amount: 19`, `currency: "usd"`, `type: "SUBSCRIPTION"`, `intervalType: "MONTHLY"`.
+4. `createPrice` again for a yearly price, for example `name: "Pro Yearly"`, `amount: 190` and `intervalType: "YEARLY"`.
 5. `getPlans` to check both plans and their prices.
 
+- `name` is required on every price.
 - `amount` is in the currency's main unit: `19` is $19.00.
 - `createPrice` needs a connected Stripe account. It works in either mode, but plans and prices are shared between LIVE and test mode, so this changes the real setup even from SANDBOX.
 - For a one-time payment use `type: "ONETIME"`.
@@ -113,7 +114,7 @@ Gated content is shared between LIVE and test mode. Hiding a page this way keeps
 1. `getContentGroups` and `getPlans` for the IDs.
 2. `linkPlansToRestrictedUrlGroup` with the `restrictedUrlGroupId` and the `planIds`.
 
-Opening a group to every member (`updateRestrictedUrlGroup` with `allowAllMembers: true`) asks for confirmation first.
+Opening a group to every member (`updateRestrictedUrlGroup` with `allowAllMembers: true`) asks for confirmation first. It also unlinks every plan from the group, and setting it back to `false` does not link them again. Note the plans from `getContentGroup` before you do it.
 
 ---
 
@@ -150,10 +151,17 @@ Records follow the session's mode, so a record created in SANDBOX does not show 
 
 ### A member cannot open a gated page
 
-1. `getMember` to see the member's plans.
-2. `getContentGroups`, then `getContentGroup`, to see which plans the group lets in and which URLs it covers.
-3. Compare. If the plan is missing, add it with `linkPlansToRestrictedUrlGroup`, or the member needs a different plan.
-4. Check the URL itself: a domain or a `*` in it means it never matches.
+First ask whether it is one member or everyone on the plan.
+
+1. `getMember` to see the member's plans, their status and whether the member is `verified`.
+2. If they are not verified and the app requires a verified email, that is the cause: their plans give no access until they verify.
+3. If the plan's status is not `ACTIVE` or `TRIALING`, the cause is the payment or a cancelled subscription, not the gate.
+4. `getContentGroups`, then `getContentGroup`, to see which plans the group lets in and which URLs it covers.
+5. If the member's plan is not on the group, ask the user which of the two is wrong. Either the member needs a different plan, or the plan belongs on the group (`linkPlansToRestrictedUrlGroup`). **Linking opens the group to everyone on that plan**, so never do it to help one member.
+
+### A gated page is open to everyone
+
+`getContentGroup` and check the URL: with a domain, `https://` or a `*` in it, it never matches.
 
 ### A member did not get an email
 

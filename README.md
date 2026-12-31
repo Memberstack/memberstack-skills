@@ -5,7 +5,7 @@ One install gives your coding agent two things:
 - **The Memberstack MCP server**, so the agent can manage your Memberstack app: members, plans, prices, gated content, data tables, teams and custom fields.
 - **The Memberstack skills**, so the agent knows how to add logins, paid plans and gated content to your site, and how to use the server safely.
 
-It works with Claude Code, Codex and Cursor. Other agents can install the skill on its own.
+It works with Claude Code, Codex and Cursor. Other agents can install the skills on their own.
 
 ## Install
 
@@ -112,8 +112,8 @@ Six skills. Your agent loads the one that matches what you ask for.
 | `memberstack` | Manage your app through the MCP server: members, plans, prices, gated content, data tables |
 | `memberstack-add-to-app` | Add signup, login and a member area to a React, Next.js, Vue or Svelte app |
 | `memberstack-paid-memberships` | Charge for access: plans, prices, Stripe checkout, the billing portal |
-| `memberstack-gate-content` | Lock pages or content to members or to a plan |
-| `memberstack-verify-on-server` | Check a member in an API route, so private data stays private |
+| `memberstack-gate-content` | Lock pages, content or files to members or to a plan |
+| `memberstack-verify-on-server` | Check a member on the server, in a page or an API route, so private data stays private |
 | `memberstack-webflow` | Do all of this on Webflow or plain HTML with `data-ms-*` attributes |
 
 Each skill ends with a short security checklist. The full list of MCP tools is in [skills/memberstack/references/tools.md](skills/memberstack/references/tools.md). It is generated from the server, so it is always the real list.

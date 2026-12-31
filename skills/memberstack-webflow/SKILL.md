@@ -38,6 +38,7 @@ Building a React, Next.js, Vue or Svelte app? Attributes do nothing there. Use t
 | Show to logged-in members only | `data-ms-content="members"` |
 | Show to logged-out visitors only | `data-ms-content="!members"` |
 | Show to members with access to some content | `data-ms-content="your-content-id"` |
+| Give members a private file | `data-ms-secure-file="your-content-id"` |
 | Show a member's email or a custom field | `data-ms-member="email"`, `data-ms-member="your_field_id"` |
 
 Form fields are matched by attribute too (for example `data-ms-member="email"` on an input). The full list, with examples, is in `references/webflow-attributes.md`.
@@ -46,10 +47,10 @@ Form fields are matched by attribute too (for example `data-ms-member="email"` o
 
 - Paid plan buttons take a **price** ID (`prc_...`). Free plan buttons take a **plan** ID (`pln_...`).
 - Do not `npm install @memberstack/dom` on these sites. The script already provides `window.$memberstackDom` for the rare case that needs JavaScript.
-- Custom code in Webflow needs a paid Webflow site plan.
+- Custom code in Webflow needs a paid Webflow plan.
 - To gate whole pages, use Memberstack's gated content rules (the `memberstack-gate-content` skill): a URL is a page path only, with no domain and no `*`.
-- `data-ms-content` hides elements in the browser. The content is still in the page source. Do not put anything secret in a hidden element.
-- A `data-ms-content` value other than `members` is the key of a Gated Content group (its Content ID), never a plan name or plan ID. If the key matches no group, nothing is hidden and nothing warns you, so copy the key exactly and test it.
+- `data-ms-content` hides elements in the browser. The content is still in the page source. For text, links or files that must stay private, store them in Memberstack and use `data-ms-secure-html`, `data-ms-secure-link` or `data-ms-secure-file`.
+- A `data-ms-content` value that is not one of the built-in ones (`members`, `paid-plans`, `verified` and so on, see the reference file) is the key of a Gated Content group (its Content ID), never a plan name or plan ID. If the key matches no group, nothing is hidden and nothing warns you, so copy the key exactly and test it.
 
 ## Security checklist
 
