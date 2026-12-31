@@ -304,7 +304,7 @@ Wrap provider buttons in a manage-providers container for connect/disconnect fun
       Connect Google
     </span>
     <div data-ms-auth-disconnect>
-      <img src="x-icon.png" alt="Disconnect" />
+      Disconnect
     </div>
   </a>
 </div>
