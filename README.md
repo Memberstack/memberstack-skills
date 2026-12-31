@@ -116,7 +116,7 @@ Six skills. Your agent loads the one that matches what you ask for.
 | `memberstack-verify-on-server` | Check a member on the server, in a page or an API route, so private data stays private |
 | `memberstack-webflow` | Do all of this on Webflow or plain HTML with `data-ms-*` attributes |
 
-Each skill ends with a short security checklist. The full list of MCP tools is in [skills/memberstack/references/tools.md](skills/memberstack/references/tools.md). It is generated from the server, so it is always the real list.
+Each skill ends with a short security checklist. The full list of MCP tools is in [plugin/skills/memberstack/references/tools.md](plugin/skills/memberstack/references/tools.md). It is generated from the server, so it is always the real list.
 
 ## Things to ask for
 

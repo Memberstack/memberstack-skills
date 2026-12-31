@@ -81,7 +81,7 @@ export async function handleReport(request: Request): Promise<Response> {
 }
 ```
 
-- It reads `MEMBERSTACK_SECRET_KEY` from `process.env`. SvelteKit and Astro do not fill that from `.env` in development, so pass `{ secretKey }` as the second argument there.
+- It reads the `MEMBERSTACK_SECRET_KEY` environment variable. SvelteKit and Astro do not load `.env` into it in development, so pass `{ secretKey }` as the second argument there.
 - It reads the cookie only, not an `Authorization` header. For an API on another origin use the REST call below.
 - Send `Cache-Control: private, no-store` with every page or answer that depends on the member.
 - Each framework has a complete guide: start at [Other Frameworks](https://developers.memberstack.com/server-package/other-frameworks.md).
@@ -101,11 +101,11 @@ The server exchanges it for the member. This is JavaScript, but it is one HTTP c
 
 ```js
 // Returns { member, session }, or null when nobody is logged in.
-async function getSessionFromToken(token) {
+async function getSessionFromToken(token, secretKey) {
   if (!token) return null;
   const res = await fetch("https://admin.memberstack.com/members/session", {
     method: "POST",
-    headers: { "X-API-KEY": process.env.MEMBERSTACK_SECRET_KEY, "Content-Type": "application/json" },
+    headers: { "X-API-KEY": secretKey, "Content-Type": "application/json" },
     body: JSON.stringify({ token }),
   });
   const body = await res.json().catch(() => null);
@@ -114,6 +114,8 @@ async function getSessionFromToken(token) {
   throw new Error(`Memberstack could not answer: HTTP ${res.status}`);
 }
 ```
+
+Pass the secret key in as `secretKey`. Load the real key from an environment variable. Never write it out or ask for it in chat.
 
 A plan check is `member.plans.some((plan) => plan.planId === "pln_your_plan_id")`. Python and PHP versions, and server-rendered pages without JavaScript, are in the [verification docs](https://developers.memberstack.com/admin-rest-api/verification.md).
 

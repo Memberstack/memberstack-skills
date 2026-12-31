@@ -17,5 +17,8 @@ node_modules/
 # Eval run output
 evals/results/
 
+# Copy of the plugin and evals/ that claude plugin eval runs on (see evals/README.md)
+.eval/
+
 # Work folder of scripts/check-examples.mjs
 .examples/

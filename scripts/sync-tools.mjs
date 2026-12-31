@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Keeps the skill's tool list equal to what the Memberstack MCP server advertises.
 //
-//   node scripts/sync-tools.mjs           rewrite skills/memberstack/references/tools.md
+//   node scripts/sync-tools.mjs           rewrite plugin/skills/memberstack/references/tools.md
 //   node scripts/sync-tools.mjs --check   exit 1 if tools.md is out of date, or if a skill file
 //                                         names a tool the server does not have
 //
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const SERVER_URL = process.env.MEMBERSTACK_MCP_URL ?? 'https://mcp.memberstack.com/mcp';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SKILLS_DIR = join(ROOT, 'skills');
+const SKILLS_DIR = join(ROOT, 'plugin', 'skills');
 const SKILL_DIR = join(SKILLS_DIR, 'memberstack');
 const TOOLS_FILE = join(SKILL_DIR, 'references', 'tools.md');
 
@@ -231,10 +231,10 @@ try {
     } catch {
       // A missing file is reported as out of date below.
     }
-    if (current !== expected) problems.unshift('skills/memberstack/references/tools.md is out of date. Run: node scripts/sync-tools.mjs');
+    if (current !== expected) problems.unshift('plugin/skills/memberstack/references/tools.md is out of date. Run: node scripts/sync-tools.mjs');
   } else {
     writeFileSync(TOOLS_FILE, expected);
-    console.log(`Wrote ${tools.length} tools to skills/memberstack/references/tools.md`);
+    console.log(`Wrote ${tools.length} tools to plugin/skills/memberstack/references/tools.md`);
   }
   if (problems.length) {
     console.error(problems.map((problem) => `- ${problem}`).join('\n'));

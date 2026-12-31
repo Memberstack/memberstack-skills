@@ -6,15 +6,16 @@ It runs with [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals
 
 ## Run it
 
-From the repo root:
+From the repo root. The command only finds cases inside the plugin folder, so the first line makes a git-ignored copy that has both:
 
 ```bash
-claude plugin eval . --runs 2 --allow-tools Write --no-publish
+rm -rf .eval && cp -R plugin .eval && cp -R evals .eval/evals
+claude plugin eval .eval --runs 2 --allow-tools Write --no-publish
 ```
 
 - It uses your own Claude Code login. A full run with 2 runs per case costs about $3.50 and takes about 5 minutes. Add `-j 4` to finish in about 3.
 - `--allow-tools Write` lets the cases that ask for a file write it. Nothing else is granted.
-- `--no-publish` keeps the report on your machine. It is written to `evals/results/` (git-ignored).
+- `--no-publish` keeps the report on your machine. It is written to `.eval/evals/results/` (git-ignored). The next copy deletes it.
 - One case only: add `--case mcp-paid-plan`. One group: add `--tag pick`, `--tag wiring` or `--tag mcp`.
 - The Memberstack MCP server is never called. Its tools answer from the files in `mocks/memberstack/`, so no account is touched.
 
