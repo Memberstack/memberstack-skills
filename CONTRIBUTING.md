@@ -18,6 +18,7 @@ plugin/                What people install. Nothing else ships.
 ├── .mcp.json          The MCP server, for Claude Code and Codex
 ├── mcp.json, plugin.json
 │                      The same, in the Agent Plugins format
+├── README.md          The description people see in Claude's plugin directory
 └── skills/
     ├── memberstack/                    Manage the app through the MCP server
     │   ├── SKILL.md
